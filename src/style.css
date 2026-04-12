@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --bg-top: #4a1080;
+  --bg-mid: #7b2fbe;
+  --bg-low: #ee7a72;
+  --bg-bottom: #f8e2a7;
+  --panel: #f8f0f3;
+  --panel-border: rgba(100, 60, 180, 0.3);
+  --panel-dash: rgba(100, 60, 180, 0.2);
+  --title-stroke: #4a2b8c;
+  --subtitle: #6a5a8a;
+  --button-top: #f8d66d;
+  --button-bottom: #f3b861;
+  --button-depth: #7b4a00;
+  --cloud-main: #edf8ff;
+  --cloud-shadow: #9fd2ff;
+  --star: rgba(255, 255, 255, 0.92);
+  --font-pixel: 'Press Start 2P', cursive;
+  font-family: var(--font-pixel);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+}
+
+button,
+h1,
+p {
+  margin: 0;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.landing-screen {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 14px 28px;
+  background: linear-gradient(180deg, #4a1080 0%, #7b2fbe 24%, #d84aa0 62%, #f39a69 84%, #f8e2a7 100%);
+}
+
+.landing-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.horizon-glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8vh;
+  height: 180px;
+  background: radial-gradient(circle at center, rgba(255, 239, 206, 0.34) 0%, rgba(255, 239, 206, 0.1) 46%, transparent 72%);
+  pointer-events: none;
+}
+
+.sky-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12vh;
+  opacity: 0.15;
+  background-image: linear-gradient(180deg, rgba(73, 26, 110, 0.75) 0 8%, transparent 8% 100%);
+  background-size: 100% 8px;
+}
+
+.sky-layer-top {
+  top: 10vh;
+  animation: skyDriftSlow 30s linear infinite;
+}
+
+.sky-layer-mid {
+  top: 28vh;
+  animation: skyDriftMid 24s linear infinite;
+}
+
+.sky-layer-bottom {
+  top: 58vh;
+  animation: skyDriftSlow 34s linear infinite reverse;
+}
+
+.stars,
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--star);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.14);
+  animation: twinkle 3.8s ease-in-out infinite, starFloat 14s ease-in-out infinite;
+}
+
+.star-a { top: 13%; left: 14%; animation-delay: 0s, 0s; }
+.star-b { top: 17%; right: 14%; animation-delay: 0.4s, 3s; }
+.star-c { top: 23%; left: 11%; animation-delay: 0.8s, 6s; }
+.star-d { top: 28%; right: 10%; animation-delay: 1.2s, 9s; }
+.star-e { top: 82%; left: 15%; animation-delay: 1.6s, 12s; }
+.star-f { top: 88%; right: 18%; animation-delay: 0.6s, 15s; }
+.star-g { top: 91%; left: 24%; animation-delay: 1s, 18s; }
+.star-h { top: 84%; right: 22%; animation-delay: 1.4s, 21s; }
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 74px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cloud-main) 0 55%, var(--cloud-shadow) 55% 100%);
+  will-change: transform;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  border-radius: 999px;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 10px;
+  width: 28px;
+  height: 28px;
+}
+
+.cloud::after {
+  right: 10px;
+  width: 34px;
+  height: 22px;
+}
+
+.cloud-a {
+  --cloud-scale: 0.92;
+  --cloud-tilt: -1deg;
+  --cloud-rise: -4px;
+  top: 13%;
+  animation: cloudTraverse 18s linear infinite;
+}
+
+.cloud-b {
+  --cloud-scale: 0.68;
+  --cloud-tilt: 1deg;
+  --cloud-rise: 6px;
+  top: 24%;
+  opacity: 0.42;
+  animation: cloudTraverse 24s linear infinite;
+  animation-delay: -9s;
+}
+
+.cloud-c {
+  --cloud-scale: 0.84;
+  --cloud-tilt: -2deg;
+  --cloud-rise: -5px;
+  top: 37%;
+  opacity: 0.42;
+  animation: cloudTraverse 21s linear infinite;
+  animation-delay: -5s;
+}
+
+.cloud-d {
+  --cloud-scale: 0.74;
+  --cloud-tilt: 1.5deg;
+  --cloud-rise: 5px;
+  top: 52%;
+  opacity: 0.72;
+  animation: cloudTraverse 26s linear infinite;
+  animation-delay: -16s;
+}
+
+.cloud-e {
+  --cloud-scale: 1.18;
+  --cloud-tilt: -1.5deg;
+  --cloud-rise: -7px;
+  top: 16%;
+  opacity: 0.8;
+  animation: cloudTraverse 28s linear infinite;
+  animation-delay: -12s;
+}
+
+.cloud-f {
+  --cloud-scale: 0.58;
+  --cloud-tilt: 2deg;
+  --cloud-rise: 4px;
+  top: 66%;
+  opacity: 0.5;
+  animation: cloudTraverse 17s linear infinite;
+  animation-delay: -7s;
+}
+
+.cloud-g {
+  --cloud-scale: 0.96;
+  --cloud-tilt: -2.5deg;
+  --cloud-rise: -6px;
+  top: 74%;
+  opacity: 0.62;
+  animation: cloudTraverse 31s linear infinite;
+  animation-delay: -20s;
+}
+
+.title-scene {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  width: calc(100% - 3rem);
+  max-width: 392px;
+  padding: 26px 18px 40px;
+  margin: 0 auto;
+  background: var(--panel);
+  border-radius: 28px;
+  border: 4px solid #442060;
+  box-shadow: 0 10px 0 #6b2d8b;
+  text-align: center;
+}
+
+.hero-panel::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border: 2px dashed var(--panel-dash);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #5c3aaf;
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  border: 3px solid #442060;
+  box-shadow: 0 4px 0 rgba(74, 43, 140, 0.45);
+}
+
+h1,
+.subtitle {
+  font-family: var(--font-pixel);
+}
+
+h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  color: #ffffff;
+  -webkit-text-stroke: 2px #4a2b8c;
+  text-shadow: 3px 3px 0 #4a2b8c;
+  font-size: clamp(1.9rem, 7.3vw, 3.1rem);
+  line-height: 1.02;
+  text-align: center;
+  margin: 0.4rem 0 0.6rem;
+}
+
+h1 span {
+  display: block;
+}
+
+.subtitle {
+  max-width: 14rem;
+  margin: 0;
+  font-size: 0.55rem;
+  color: #6a5a8a;
+  text-align: center;
+  line-height: 1.95;
+  letter-spacing: 0.05em;
+}
+
+.start-button {
+  margin-top: 1.1rem;
+  width: 100%;
+  max-width: 268px;
+  background: linear-gradient(180deg, #f7c948 0%, #e8a820 100%);
+  color: #3a1a00;
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  border: none;
+  border-radius: 18px;
+  padding: 1rem 1.5rem;
+  border: 3px solid #4a2b8c;
+  box-shadow: 0 6px 0 #6d2f8a;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 0.1em;
+}
+
+.start-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #7b4a00;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  background: linear-gradient(180deg, transparent 0%, rgba(120, 79, 48, 0.16) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes cloudTraverse {
+  0% {
+    transform: translate3d(112vw, 0, 0) scale(var(--cloud-scale, 1)) rotate(var(--cloud-tilt, 0deg));
+  }
+
+  50% {
+    transform: translate3d(42vw, var(--cloud-rise, 0px), 0) scale(var(--cloud-scale, 1))
+      rotate(calc(var(--cloud-tilt, 0deg) * 0.65));
+  }
+
+  100% {
+    transform: translate3d(-180px, 0, 0) scale(var(--cloud-scale, 1)) rotate(var(--cloud-tilt, 0deg));
+  }
+}
+
+@keyframes starFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(4px, -3px, 0);
+  }
+}
+
+@keyframes skyDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes skyDriftMid {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-10px, 0, 0);
+  }
+}
+
+@media (min-width: 421px) {
+  .landing-screen {
+    padding-top: 24px;
+  }
+
+  .hero-panel {
+    padding-bottom: 122px;
+  }
+}
